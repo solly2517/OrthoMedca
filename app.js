@@ -376,7 +376,7 @@ const I18N = {
     contTitle: 'Request Pricing, Catalogs, or OR Support in Egypt',
     contLead: 'Reach our medical distribution team for hospital quotations, tender documentation, surgical tray bookings, or distributor inquiries across Egypt.',
     infoAddrLabel: 'Head Office — Egypt',
-    infoAddrValue: 'Cairo, Egypt (Add your street & district before launch)',
+    infoAddrValue: 'Cairo, Egypt',
     infoEmailLabel: 'Sales & Tenders Email',
     infoPhoneLabel: 'Phone & WhatsApp Business',
     infoHoursLabel: 'Business Hours',
@@ -417,7 +417,7 @@ const I18N = {
     toastAdded: 'Added to quote list:',
     toastRemoved: 'Removed from quote list:',
     toastCleared: 'Quote list cleared.',
-    formSuccessMsg: 'Inquiry prepared for {org}. Click "Open in Email Client" to send directly to info@orthomedca.com (or connect a backend endpoint like Formspree/EmailJS before going live).'
+    formSuccessMsg: 'Inquiry prepared for {org}. Click "Open in Email Client" to send directly to m.selim@orthomedca.com.'
   },
   ar: {
     brandSub: 'بلا حدود · Beyond Borders',
@@ -493,7 +493,7 @@ const I18N = {
     contTitle: 'اطلب الأسعار أو الكتالوج أو دعم العمليات في مصر',
     contLead: 'تواصل مع فريق التوزيع الطبي لدينا لعروض أسعار المستشفيات وملفات المناقصات وحجز أطقم الأدوات أو شراكات التوزيع في مصر.',
     infoAddrLabel: 'المقر الرئيسي — مصر',
-    infoAddrValue: 'القاهرة، مصر (يمكن تحديث العنوان التفصيلي قبل النشر)',
+    infoAddrValue: 'القاهرة، مصر',
     infoEmailLabel: 'بريد المبيعات والمناقصات',
     infoPhoneLabel: 'الهاتف وواتساب للأعمال',
     infoHoursLabel: 'مواعيد العمل',
@@ -534,7 +534,7 @@ const I18N = {
     toastAdded: 'تمت الإضافة لقائمة الطلب:',
     toastRemoved: 'تمت الإزالة من قائمة الطلب:',
     toastCleared: 'تم مسح قائمة الطلب.',
-    formSuccessMsg: 'تم تجهيز الطلب لصالح {org}. اضغط على "فتح عبر البريد الإلكتروني" لإرساله مباشرة إلى info@orthomedca.com (أو اربطه بخدمة نماذج مثل Formspree عند النشر).'
+    formSuccessMsg: 'تم تجهيز الطلب لصالح {org}. اضغط على "فتح عبر البريد الإلكتروني" لإرساله مباشرة إلى m.selim@orthomedca.com.'
   }
 };
 
@@ -813,7 +813,7 @@ function updateMailtoLink() {
     `Notes:\n${notes || '(none)'}`
   ].join('\n');
 
-  mailtoFallback.href = `mailto:info@orthomedca.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
+  mailtoFallback.href = `mailto:m.selim@orthomedca.com?subject=${encodeURIComponent(subject)}&body=${encodeURIComponent(body)}`;
 }
 
 // Event Listeners
