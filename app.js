@@ -200,6 +200,19 @@ const PRODUCTS = [
     en: make(labels[0], name, desc, 'On request'), ar: make(labels[1], arName, arDesc, 'عند الطلب') });
 });
 
+// Photos and part numbers from ICONN literature
+Object.entries({'answer-ii-475':['answer'],'answer-ii-65':['answer'],'revolution-65':['revolution','P/N 350000 · 355000'],'square-25':['square','P/N 125000'],
+'answer-tray':['tray'],'tt-28':['tt28'],'sq-kl':['knotless','P/N 125000K'],'fiberfix':['fiberfix','P/N 90723-1 – 91030-1'],
+'mongoose':['mongoose','STS-ART-400 – 403'],'hs-fiber':['sutures','HSe · HS · TTBL'],'lasso':[,'S36-3005-T · 3006-T'],
+'orthobutton':[,'OBCL-TI · OBAL-80-TI'],'surefix':[,'S29-1600-TQ · 1602-TQ']}).forEach(([id,[img,code]])=>{
+  const p=PRODUCTS.find(x=>x.id===id); if(img)p.img=`assets/p-${img}.jpg`; if(code)p.code=code; });
+PRODUCTS.find(x=>x.code&&x.img.includes('instrument-tray')&&x.id!=='answer-tray').img='assets/p-obturator.jpg';
+{ const r=PRODUCTS.find(x=>x.id==='revolution-65');
+  const set=(o,name,desc,ind)=>Object.assign(o,{name,short:desc,desc,indications:ind,material:'PEEK',sizes:'4.75 × 24mm / 5.5 × 24mm'});
+  set(r.en,'ICONN Revolution Knotless (4.75mm & 5.5mm)','Screw-in, self-punching knotless PEEK anchor with a vented body; takes up to 8 suture/tape tails.','Primarily lateral row rotator cuff repair.');
+  set(r.ar,'ICONN Revolution بدون عقد (4.75 و 5.5 مم)','مرساة PEEK بدون عقد تُثبت باللف وذاتية الثقب بجسم مهوّى، وتتسع حتى 8 أطراف خيوط أو أشرطة.','إصلاح الكفة المدورة، خاصة الصف الجانبي.');
+  r.en.fda=r.ar.fda='510(k) K182264'; }
+
 const CLINICAL_AREAS = [
   {
     id: 'shoulder',
