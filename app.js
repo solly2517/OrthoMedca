@@ -213,6 +213,9 @@ PRODUCTS.find(x=>x.code&&x.img.includes('instrument-tray')&&x.id!=='answer-tray'
   set(r.ar,'ICONN Revolution بدون عقد (4.75 و 5.5 مم)','مرساة PEEK بدون عقد تُثبت باللف وذاتية الثقب بجسم مهوّى، وتتسع حتى 8 أطراف خيوط أو أشرطة.','إصلاح الكفة المدورة، خاصة الصف الجانبي.');
   r.en.fda=r.ar.fda='510(k) K182264'; }
 
+// ICONN official photos
+Object.entries({'answer-ii-475': 'answer', 'answer-ii-65': 'answer', 'revolution-65': 'revolution', 'tt-28': 'tt28', 'square-25': 'square', 'sq-kl': 'knotless', 'tt-18': 'tt18', 'mongoose': 'mongoose', 'lasso': 'lasso', 'cannula': 'cannula', 'soft-cannula': 'soft', 'shavers': 'shavers', 'orthobutton': 'button', 'fiberfix': 'fiberfix', 'switchblade': 'switchblade', 'hs-fiber': 'sutures'}).forEach(([id,f])=>{ const p=PRODUCTS.find(x=>x.id===id); if(p) p.img=`assets/q-${f}.jpg`; else console.warn(id); });
+
 const CLINICAL_AREAS = [
   {
     id: 'shoulder',
