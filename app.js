@@ -174,6 +174,32 @@ const PRODUCTS = [
   }
 ];
 
+// Additional ICONN products: [id, category, name, Arabic name, description, Arabic description, material, sizes]
+[
+['tt-28','all-suture','ICONN TetherTight 2.8mm All-Suture Anchor','مرساة ICONN TetherTight 2.8 مم كاملة الخيوط','All-suture anchor for rotator cuff repair.','مرساة كاملة الخيوط لإصلاح الكفة المدورة.','','2.8mm'],
+['tt-18','all-suture','ICONN TetherTight 1.8mm All-Suture Anchor','مرساة ICONN TetherTight 1.8 مم كاملة الخيوط','All-suture anchor for labral repair, pre-loaded with 1.5mm TetherTape. Straight or curved instruments.','مرساة كاملة الخيوط لإصلاح الشفة المفصلية، محملة مسبقًا بشريط TetherTape مقاس 1.5 مم.','100% UHMWPE','1.8mm'],
+['sq-kl','knotless','ICONN Square Knotless Suture Anchor','مرساة ICONN Square بدون عقد','Knotless anchor for labral repair with a leading eyelet for fine-tuned tensioning.','مرساة بدون عقد لإصلاح الشفة المفصلية مع فتحة أمامية لضبط الشد بدقة.','Zeniva® PEEK','2.5 × 12mm'],
+['orthobutton','acl','ICONN OrthoButton','زر ICONN OrthoButton','Cortical fixation button for ACL reconstruction, with closed or adjustable loop.','زر تثبيت قشري لإعادة بناء الرباط الصليبي الأمامي بحلقة مغلقة أو قابلة للتعديل.','Titanium · UHMWPE','Closed loop 15/20/25/30mm · Adjustable'],
+['fiberfix','acl','ICONN FiberFix Biocomposite Interference Screw','برغي ICONN FiberFix التداخلي','Biocomposite interference screw for ACL reconstruction.','برغي تداخلي مركب حيوي لإعادة بناء الرباط الصليبي الأمامي.','Biocomposite',''],
+['switchblade','acl','ICONN SwitchBlade Inverted Drill','مثقاب ICONN SwitchBlade العكسي','Inverted drill for ACL reconstruction.','مثقاب عكسي لإعادة بناء الرباط الصليبي الأمامي.','',''],
+['menifix','meniscal','ICONN MeniFix All-Inside Meniscal Repair Implant','غرسة ICONN MeniFix للغضروف الهلالي (من الداخل)','All-inside meniscal repair implant.','غرسة لإصلاح الغضروف الهلالي بتقنية داخلية بالكامل.','',''],
+['surefix','meniscal','ICONN SureFix Inside-Out Meniscal Repair Implant','غرسة ICONN SureFix للغضروف الهلالي (من الداخل للخارج)','Inside-out meniscal repair implant.','غرسة لإصلاح الغضروف الهلالي بتقنية من الداخل إلى الخارج.','',''],
+['mongoose','accessories','ICONN Mongoose Suture Passer','ممرر الخيوط ICONN Mongoose','Arthroscopic suture passer.','أداة تمرير الخيوط بالمنظار.','',''],
+['lasso','accessories','ICONN Suture Lasso','ICONN Suture Lasso','Suture shuttling instrument.','أداة لنقل الخيوط.','',''],
+['cannula','accessories','ICONN Disposable Cannula','قنية ICONN أحادية الاستخدام','Disposable arthroscopic cannula.','قنية منظار أحادية الاستخدام.','',''],
+['soft-cannula','accessories','ICONN Access Soft Cannula','القنية المرنة ICONN Access','Soft access cannula for soft tissue repair.','قنية مرنة للوصول أثناء إصلاح الأنسجة الرخوة.','',''],
+['shavers','accessories','ICONN Shavers and Burrs','شفرات ورؤوس حفر ICONN','Arthroscopic shavers and burrs.','شفرات كشط ورؤوس حفر للمنظار.','',''],
+['hs-fiber','sutures','ICONN HS Fiber Sutures & TetherTape','خيوط ICONN HS Fiber وشريط TetherTape','High-strength sutures and tape.','خيوط وأشرطة عالية القوة.','','']
+].forEach(([id, category, name, arName, desc, arDesc, material, sizes]) => {
+  const make = (cat, n, d, ask) => ({ cat, name: n, short: d, desc: d, indications: d,
+    material: material || ask, sizes: sizes || ask, sterility: ask, fda: ask });
+  const labels = { 'all-suture': ['All-Suture Anchor', 'مرساة كاملة الخيوط'], knotless: ['Knotless Anchor', 'مرساة بدون عقد'],
+    acl: ['ACL Reconstruction', 'الرباط الصليبي الأمامي'], meniscal: ['Meniscal Repair', 'إصلاح الغضروف الهلالي'],
+    accessories: ['Accessories', 'ملحقات'], sutures: ['Sutures & Tape', 'خيوط وأشرطة'] }[category];
+  PRODUCTS.push({ id, category, code: 'ICONN', img: 'assets/orthomedca-emblem.png',
+    en: make(labels[0], name, desc, 'On request'), ar: make(labels[1], arName, arDesc, 'عند الطلب') });
+});
+
 const CLINICAL_AREAS = [
   {
     id: 'shoulder',
@@ -338,6 +364,11 @@ const I18N = {
     filterKnotless: 'Knotless Anchors',
     filterSmallJoint: 'Small Joint',
     filterInstruments: 'Instrumentation',
+    filterAllSuture: 'All-Suture',
+    filterAcl: 'ACL',
+    filterMeniscal: 'Meniscal',
+    filterAccessories: 'Accessories',
+    filterSutures: 'Sutures',
     searchPlaceholder: 'Search P/N, size, or indication…',
     specMaterial: 'Material',
     specSize: 'Size / Model',
@@ -455,6 +486,11 @@ const I18N = {
     filterKnotless: 'مراسي بدون عقد',
     filterSmallJoint: 'مفاصل صغيرة',
     filterInstruments: 'الأدوات الجراحية',
+    filterAllSuture: 'كاملة الخيوط',
+    filterAcl: 'الرباط الصليبي',
+    filterMeniscal: 'الغضروف الهلالي',
+    filterAccessories: 'ملحقات',
+    filterSutures: 'الخيوط',
     searchPlaceholder: 'ابحث برقم القطعة أو المقاس أو الاستخدام…',
     specMaterial: 'المادة',
     specSize: 'المقاس / الموديل',
