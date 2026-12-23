@@ -182,8 +182,6 @@ const PRODUCTS = [
 ['orthobutton','acl','ICONN OrthoButton','زر ICONN OrthoButton','Cortical fixation button for ACL reconstruction, with closed or adjustable loop.','زر تثبيت قشري لإعادة بناء الرباط الصليبي الأمامي بحلقة مغلقة أو قابلة للتعديل.','Titanium · UHMWPE','Closed loop 15/20/25/30mm · Adjustable'],
 ['fiberfix','acl','ICONN FiberFix Biocomposite Interference Screw','برغي ICONN FiberFix التداخلي','Biocomposite interference screw for ACL reconstruction.','برغي تداخلي مركب حيوي لإعادة بناء الرباط الصليبي الأمامي.','Biocomposite',''],
 ['switchblade','acl','ICONN SwitchBlade Inverted Drill','مثقاب ICONN SwitchBlade العكسي','Inverted drill for ACL reconstruction.','مثقاب عكسي لإعادة بناء الرباط الصليبي الأمامي.','',''],
-['menifix','meniscal','ICONN MeniFix All-Inside Meniscal Repair Implant','غرسة ICONN MeniFix للغضروف الهلالي (من الداخل)','All-inside meniscal repair implant.','غرسة لإصلاح الغضروف الهلالي بتقنية داخلية بالكامل.','',''],
-['surefix','meniscal','ICONN SureFix Inside-Out Meniscal Repair Implant','غرسة ICONN SureFix للغضروف الهلالي (من الداخل للخارج)','Inside-out meniscal repair implant.','غرسة لإصلاح الغضروف الهلالي بتقنية من الداخل إلى الخارج.','',''],
 ['mongoose','accessories','ICONN Mongoose Suture Passer','ممرر الخيوط ICONN Mongoose','Arthroscopic suture passer.','أداة تمرير الخيوط بالمنظار.','',''],
 ['lasso','accessories','ICONN Suture Lasso','ICONN Suture Lasso','Suture shuttling instrument.','أداة لنقل الخيوط.','',''],
 ['cannula','accessories','ICONN Disposable Cannula','قنية ICONN أحادية الاستخدام','Disposable arthroscopic cannula.','قنية منظار أحادية الاستخدام.','',''],
@@ -204,7 +202,7 @@ const PRODUCTS = [
 Object.entries({'answer-ii-475':['answer'],'answer-ii-65':['answer'],'revolution-65':['revolution','P/N 350000 · 355000'],'square-25':['square','P/N 125000'],
 'answer-tray':['tray'],'tt-28':['tt28'],'sq-kl':['knotless','P/N 125000K'],'fiberfix':['fiberfix','P/N 90723-1 – 91030-1'],
 'mongoose':['mongoose','STS-ART-400 – 403'],'hs-fiber':['sutures','HSe · HS · TTBL'],'lasso':[,'S36-3005-T · 3006-T'],
-'orthobutton':[,'OBCL-TI · OBAL-80-TI'],'surefix':[,'S29-1600-TQ · 1602-TQ']}).forEach(([id,[img,code]])=>{
+'orthobutton':[,'OBCL-TI · OBAL-80-TI']}).forEach(([id,[img,code]])=>{
   const p=PRODUCTS.find(x=>x.id===id); if(img)p.img=`assets/p-${img}.jpg`; if(code)p.code=code; });
 PRODUCTS.find(x=>x.code&&x.img.includes('instrument-tray')&&x.id!=='answer-tray').img='assets/p-obturator.jpg';
 { const r=PRODUCTS.find(x=>x.id==='revolution-65');
@@ -215,6 +213,16 @@ PRODUCTS.find(x=>x.code&&x.img.includes('instrument-tray')&&x.id!=='answer-tray'
 
 // ICONN official photos
 Object.entries({'answer-ii-475': 'answer', 'answer-ii-65': 'answer', 'revolution-65': 'revolution', 'tt-28': 'tt28', 'square-25': 'square', 'sq-kl': 'knotless', 'tt-18': 'tt18', 'mongoose': 'mongoose', 'lasso': 'lasso', 'cannula': 'cannula', 'soft-cannula': 'soft', 'shavers': 'shavers', 'orthobutton': 'button', 'fiberfix': 'fiberfix', 'switchblade': 'switchblade', 'hs-fiber': 'sutures'}).forEach(([id,f])=>{ const p=PRODUCTS.find(x=>x.id===id); if(p) p.img=`assets/q-${f}.jpg`; else console.warn(id); });
+
+// 2026 ICONN catalog: photos, part numbers, sizes
+Object.entries({orthobutton:'button','hs-fiber':'sutures',mongoose:'mongoose',cannula:'cannula','soft-cannula':'soft'}).forEach(([id,f])=>{ PRODUCTS.find(x=>x.id===id).img=`assets/r-${f}.jpg`; });
+[['revolution-65','P/N 350000 · 355000 · 365000','4.75 / 5.5 / 6.5mm'],['tt-18','P/N 418000'],['tt-28','P/N 428000'],
+['mongoose','STS-ART-403 · 435'],['cannula','P/N 86572 · 88572','6.5 / 8.5mm × 72mm'],['soft-cannula','MS-430620S – 431050S','6mm × 20mm · 8mm × 20/40/60mm · 10mm × 20/50mm'],
+['shavers','MS-4140 – 4147'],['switchblade','MS-3119-01 – 04','6 / 7 / 8 / 9mm'],['fiberfix','P/N 90723-1 – 91030-1','7–10mm × 23/30mm']
+].forEach(([id,code,sizes])=>{ const p=PRODUCTS.find(x=>x.id===id); p.code=code; if(sizes) p.en.sizes=p.ar.sizes=sizes; });
+{ const r=PRODUCTS.find(x=>x.id==='revolution-65');
+  r.en.name='ICONN Revolution Knotless (4.75, 5.5 & 6.5mm)'; r.ar.name='ICONN Revolution بدون عقد (4.75 و 5.5 و 6.5 مم)'; }
+['tt-18','tt-28'].forEach(id=>{ const p=PRODUCTS.find(x=>x.id===id); p.en.name+=' (Coming soon)'; p.ar.name+=' (قريباً)'; });
 
 const CLINICAL_AREAS = [
   {
